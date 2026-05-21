@@ -1,0 +1,51 @@
+# Style Profile Template
+# Location: layer1-researcher/writing-calibration/style-profile.yaml
+# Created by: style-calibration-protocol.md during kb-init or first writing skill use
+# Consumers: all writing-pipeline skills (intro-writer, discussion-writer, method-writer, etc.)
+#
+# This template documents the expected structure. Each researcher gets one profile
+# that persists across all projects and writing sessions.
+# Do NOT copy this file directly — the calibration protocol populates it from writing samples.
+
+calibration:
+  date: null                    # YYYY-MM-DD when last calibrated
+  samples_analyzed: 0           # number of writing samples used
+  sample_sources: []            # list of sample descriptions (e.g., "2024 JASA paper")
+  confidence: null              # low (<3 samples) | moderate (3-5) | high (6+)
+
+dimensions:
+  sentence_length:
+    mean: null                  # mean words per sentence
+    stddev: null                # standard deviation
+    rhythm: null                # e.g., "variable — mixes 8-word punchy sentences with 35-word complex ones"
+
+  paragraph_length:
+    mean_sentences: null        # mean sentences per paragraph
+    variation: null             # e.g., "moderate — 3-7 sentences, shorter in Methods"
+
+  vocabulary:
+    hedging: []                 # e.g., ["suggests", "appears to", "may"]
+    transitions: []             # e.g., ["However", "In contrast", "Yet"]
+    reporting_verbs: []         # e.g., ["found", "argued", "noted"]
+    formality: null             # conversational-academic | moderate-formal | highly-formal
+
+  citation_integration:
+    narrative_ratio: null       # 0.0–1.0, proportion of narrative citations ("Smith (2024) found...")
+    density: null               # average citations per paragraph
+    placement: null             # beginning | end | mixed
+
+  modifier_style:
+    modifier_density: null      # minimal | moderate | elaborate
+    abstraction: null           # abstract | concrete | mixed
+
+  register_shifts:
+    description: null           # e.g., "cautious in Methods, increasingly assertive in Discussion"
+    section_notes: {}           # optional per-section notes, e.g., {methods: "terse", discussion: "expansive"}
+
+# Quality flags — set during calibration, consumed by writing skills
+flags:
+  partial_profile: false          # true if < 3 samples analyzed (lower confidence; see calibration.confidence)
+  language_mismatch: false        # true if samples are in a different language than the target paper
+  conflicts_with_discipline: []   # noted conflicts between personal style and discipline/journal norms
+                                  # e.g., ["author prefers first-person but discipline requires third-person",
+                                  #        "author's paragraph length exceeds typical journal expectations"]

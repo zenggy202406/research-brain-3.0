@@ -1,0 +1,36 @@
+# Integrity Log Template
+# Location: {project}/integrity-log.yaml (instantiated per project)
+# Created by: integrity-verification.md on first verification run
+# Consumers: integrity-verification.md (append runs), peer-reviewer Phase 2 (cross-check),
+#            paper-writer (track integrity status)
+#
+# This template documents the expected structure. Each verification run appends
+# an entry to verification_runs. peer-reviewer consults this to avoid re-flagging
+# already-verified references and to escalate unresolved issues.
+
+verification_runs: []
+# Each run is a mapping with these fields:
+#
+# - date: "YYYY-MM-DD"
+#   mode: initial                 # initial (pre-review, 30%+ sampling) | final (post-revision, 100%)
+#   verdict: null                 # PASS | PASS_WITH_NOTES | FAIL
+#   references_checked: 0         # total references verified in this run
+#   issues_found: 0               # total issues detected
+#   issues_resolved: 0            # issues resolved since last run (final mode only)
+#   audit_trail_path: null        # relative path, e.g., "./integrity-audit-20260520.md"
+#
+# Example:
+# - date: "2026-05-20"
+#   mode: initial
+#   verdict: PASS_WITH_NOTES
+#   references_checked: 12
+#   issues_found: 2
+#   issues_resolved: 0
+#   audit_trail_path: "./integrity-audit-20260520.md"
+# - date: "2026-05-25"
+#   mode: final
+#   verdict: PASS
+#   references_checked: 38
+#   issues_found: 0
+#   issues_resolved: 2
+#   audit_trail_path: "./integrity-audit-20260525.md"

@@ -1,0 +1,71 @@
+# Writing State Template
+# Location: {project}/writing-state.yaml (instantiated per project by paper-writer)
+# Created by: paper-writer Stage 1 (Plan)
+# Consumers: paper-writer (checkpoint/resume), section writers (status updates)
+#
+# This template documents the expected structure. paper-writer creates an instance
+# in each project folder when writing begins. Section writers update their section
+# status after completing drafts.
+
+paper_title: ""                   # from overview.md or user input
+target_journal: ""                # user-specified or "TBD"
+citation_format: "APA7"           # APA7 | AMA | Vancouver | IEEE | Nature
+started: null                     # YYYY-MM-DD
+last_updated: null                # YYYY-MM-DD
+
+current_stage: "plan"
+# Valid stages (in order):
+#   plan | intro | lit-review | methods | results | discussion |
+#   abstract | integrity-1 | review | revise | re-review | integrity-2 | format
+
+sections:
+  introduction:
+    status: pending               # pending | in_progress | draft | reviewed | revised | final
+    word_count: 0
+    last_modified: null
+  literature_review:
+    status: pending
+    word_count: 0
+    last_modified: null
+  methods:
+    status: pending
+    word_count: 0
+    last_modified: null
+  results:
+    status: pending
+    word_count: 0
+    last_modified: null
+  discussion:
+    status: pending
+    word_count: 0
+    last_modified: null
+  abstract:
+    status: pending
+    word_count: 0
+    last_modified: null
+
+reviews:
+  round_1:
+    date: null                    # YYYY-MM-DD
+    verdict: null                 # Accept | Minor Revisions | Major Revisions | Reject
+    roadmap_path: null            # relative path to revision-roadmap.md
+  round_2:
+    date: null
+    verdict: null
+
+integrity:
+  pre_review:
+    date: null                    # YYYY-MM-DD
+    verdict: null                 # PASS | PASS_WITH_NOTES | FAIL
+  post_revision:
+    date: null
+    verdict: null
+
+# Optional: stages skipped by user choice
+skipped_stages: []                # e.g., ["results", "re-review"]
+
+# Optional: notes from checkpoints
+checkpoint_notes: []
+# - stage: "methods"
+#   note: "User chose to skip power analysis — will add later"
+#   date: "2026-05-20"
